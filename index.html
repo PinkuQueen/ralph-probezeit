@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herzlichen Glückwunsch, Ralph! Probezeit bestanden</title>
+<meta name="description" content="Eine kleine, sehr ernste Gratulation an unseren KI Manager Ralph Hohenwarter.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Fortschrittsbalken oben -->
+<div class="topbar" aria-hidden="true"><div class="topbar__fill" id="topFill"></div></div>
+<div class="scroll-hint" id="scrollHint" aria-hidden="true">scrollen <span>↓</span></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- ============ SZENE 1: INTRO ============ -->
+<section class="scene scene--intro" id="intro">
+  <div class="intro__bg" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  </div>
+  <div class="intro__content">
+    <p class="eyebrow reveal">Gesundheitswelt Chiemgau AG präsentiert</p>
+    <h1 class="intro__title">
+      <span class="line reveal d1">Probezeit</span>
+      <span class="line reveal d2 accent">bestanden!</span>
+    </h1>
+    <p class="intro__sub reveal d3">Eine hochoffizielle, leicht verspätete und absolut ernst gemeinte Gratulation an</p>
+    <div class="nameplate reveal d4">
+      <span class="nameplate__role">KI Manager</span>
+      <span class="nameplate__name">Ralph Hohenwarter</span>
+    </div>
+    <button class="btn btn--primary reveal d5" id="startBtn" type="button">Los geht's 🎉</button>
+    <p class="tiny reveal d5">(Bitte Ton an: ist egal, es gibt keinen. Aber Stimmung!)</p>
+  </div>
+</section>
+
+<!-- ============ SZENE 2: LADEBALKEN (scroll-gesteuert) ============ -->
+<section class="scene scene--loader" id="loader" data-pin="500">
+  <div class="pin">
+    <div class="window">
+      <div class="window__bar"><i></i><i></i><i></i><span>Probezeit.exe</span></div>
+      <div class="window__body">
+        <h2>Probezeit wird ausgewertet ...</h2>
+        <div class="progress"><div class="progress__fill" id="loadFill"></div></div>
+        <div class="progress__num"><span id="loadNum">0</span> %</div>
+        <p class="status" id="loadStatus">Initialisiere Ralph ...</p>
+        <ul class="log" id="loadLog"></ul>
+      </div>
+    </div>
+    <p class="caption">Tipp: einfach weiter scrollen. Der Balken hat keine Eile, aber du schon.</p>
+  </div>
+</section>
+
+<!-- ============ SZENE 3: KALENDER-ZEITRAFFER + ENTSCHULDIGUNG ============ -->
+<section class="scene scene--calendar" id="calendar" data-pin="600">
+  <div class="pin">
+    <h2 class="scene__title">Der Tag, an dem alles <span class="accent">gut ausging</span></h2>
+    <div class="cal">
+      <div class="cal__rings"><i></i><i></i><i></i><i></i></div>
+      <div class="cal__month" id="calMonth">Juni</div>
+      <div class="cal__day" id="calDay">1</div>
+      <div class="cal__year" id="calYear">2026</div>
+      <div class="cal__stamp" id="calStamp">BESTANDEN</div>
+    </div>
+    <p class="cal__line" id="calLine">Tag 1: „Was ist eigentlich ein Prompt?“ (Alle anderen)</p>
+    <div class="oops" id="oops">
+      <span class="oops__emoji">🙈</span>
+      <p><strong>Und jetzt kommt der peinliche Teil:</strong><br>Wir haben es am 1.12. schlicht vergessen. Asche auf unser Haupt. Diese Seite ist die Wiedergutmachung. Mit Konfetti. Und später mit Bier.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SZENE 4: RAKETE (Parallax) ============ -->
+<section class="scene scene--rocket" id="rocket" data-pin="900">
+  <div class="pin">
+    <div class="sky" id="sky"></div>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="cloud c1" id="cl1">☁️</div>
+    <div class="cloud c2" id="cl2">☁️</div>
+    <div class="cloud c3" id="cl3">☁️</div>
+    <svg class="mountains" id="mtn" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,300 L0,200 L120,90 L220,190 L340,60 L470,200 L580,120 L720,210 L840,70 L980,200 L1100,110 L1200,190 L1200,300 Z" fill="#6b8f8a"/>
+      <path d="M0,300 L0,250 L160,170 L300,250 L450,160 L600,250 L760,180 L920,250 L1080,170 L1200,240 L1200,300 Z" fill="#009584"/>
+    </svg>
+    <div class="rocket" id="rocketEl">
+      <svg viewBox="0 0 120 220" width="120" height="220" aria-hidden="true">
+        <defs>
+          <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff2a8"/><stop offset=".5" stop-color="#ffb300"/><stop offset="1" stop-color="#ff5722" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="flame" d="M45,150 Q60,230 75,150 Z" fill="url(#flame)"/>
+        <path d="M60,5 C95,40 100,100 92,150 L28,150 C20,100 25,40 60,5 Z" fill="#fff" stroke="#009584" stroke-width="4"/>
+        <circle cx="60" cy="75" r="16" fill="#bfe9e4" stroke="#009584" stroke-width="4"/>
+        <text x="60" y="81" text-anchor="middle" font-size="18">🤖</text>
+        <path d="M28,150 L5,185 L35,170 Z" fill="#009584"/>
+        <path d="M92,150 L115,185 L85,170 Z" fill="#009584"/>
+        <rect x="42" y="118" width="36" height="10" rx="5" fill="#009584"/>
+      </svg>
+    </div>
+    <div class="rocket__ui">
+      <h2 class="scene__title light">Innovation hebt ab 🚀</h2>
+      <div class="meter">
+        <div class="meter__label">Buzzword-Level</div>
+        <div class="meter__bar"><div class="meter__fill" id="buzzFill"></div></div>
+        <div class="meter__word" id="buzzWord">Synergie</div>
+      </div>
+      <div class="altitude"><span id="altNum">0</span> Meter über dem Tagesgeschäft</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SZENE 5: QUIZ ============ -->
+<section class="scene scene--quiz" id="quiz">
+  <div class="quiz__wrap">
+    <h2 class="scene__title reveal">Ein paar <span class="accent">sehr wissenschaftliche</span> Fragen</h2>
+
+    <!-- Frage 1: Ja / flüchtendes Nein -->
+    <div class="card reveal" id="q1">
+      <p class="card__q">Frage 1: Freust du dich auf die Use Cases, die jetzt vom Marketing kommen werden?</p>
+      <div class="card__btns" id="q1btns">
+        <button class="btn btn--primary" id="q1yes" type="button">Ja, klar! 😍</button>
+        <button class="btn btn--ghost runaway" id="q1no" type="button">Nein</button>
+      </div>
+      <p class="card__hint" id="q1hint">Nimm dir Zeit für deine Antwort.</p>
+    </div>
+
+    <!-- Frage 2: Slider-Gag -->
+    <div class="card reveal" id="q2">
+      <p class="card__q">Frage 2: Wie viele Meetings schaffst du heute, in denen jemand sagt „Kann man das nicht schnell mit KI machen?“</p>
+      <input type="range" min="0" max="100" value="3" id="q2range" aria-label="Anzahl Meetings">
+      <p class="card__result" id="q2out"></p>
+    </div>
+
+    <!-- Frage 3: Mehrfachauswahl, alle richtig -->
+    <div class="card reveal" id="q3">
+      <p class="card__q">Frage 3: Was ist die korrekte Antwort auf „Kann die KI das?“</p>
+      <div class="options" id="q3opts">
+        <button class="opt" type="button" data-t="Richtig! „Kommt drauf an“ ist die Antwort auf alles in der IT.">Kommt drauf an.</button>
+        <button class="opt" type="button" data-t="Auch richtig! Und gleichzeitig ein Ticket mit Priorität „hoch“.">Ja, aber nicht heute.</button>
+        <button class="opt" type="button" data-t="Mutig! Der Satz endet meistens mit einem Workshop.">Lass uns einen Workshop machen.</button>
+        <button class="opt" type="button" data-t="Falsch! ... Spaß, ist auch richtig. Heute sind alle Antworten richtig.">Ich frag mal ChatGPT.</button>
+      </div>
+      <p class="card__result" id="q3out"></p>
+    </div>
+
+    <!-- Frage 4: Wiederholt auftauchendes Nein -->
+    <div class="card reveal" id="q4">
+      <p class="card__q">Frage 4: Sollen wir dich nächstes Jahr wieder mit tollen Ideen überfallen?</p>
+      <div class="card__btns" id="q4btns">
+        <button class="btn btn--primary" id="q4yes" type="button">Unbedingt!</button>
+        <button class="btn btn--ghost" id="q4no" type="button">Lieber nicht</button>
+      </div>
+      <p class="card__result" id="q4out"></p>
+    </div>
+
+    <div class="quiz__next reveal">
+      <p>Alle Fragen beantwortet. Dein Ergebnis wird berechnet ...</p>
+      <button class="btn btn--primary" id="toThanks" type="button">Weiter zum ernsten Teil ↓</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SZENE 6: DANKE (horizontaler Scroll) ============ -->
+<section class="scene scene--thanks" id="thanks" data-pin="1200">
+  <div class="pin">
+    <h2 class="scene__title">Und jetzt kurz <span class="accent">ernst</span> (also fast)</h2>
+    <div class="hscroll" id="hscroll">
+      <div class="hscroll__track" id="hTrack">
+        <article class="tcard">
+          <div class="tcard__icon">💡</div>
+          <h3>Danke für die Innovation</h3>
+          <p>Du bringst Ideen ins Haus, bevor wir wissen, dass wir sie brauchen. Und ehrlich: Meistens brauchen wir sie dann wirklich.</p>
+        </article>
+        <article class="tcard">
+          <div class="tcard__icon">😄</div>
+          <h3>Danke für die gute Laune</h3>
+          <p>Egal ob Montag, Release-Tag oder Prompt-Fail. Du schaffst es, dass selbst ein Halluzinations-Bericht lustig wird.</p>
+        </article>
+        <article class="tcard">
+          <div class="tcard__icon">🧠</div>
+          <h3>Danke fürs Erklären</h3>
+          <p>Auch zum fünften Mal. Auch wenn wir „Token“ immer noch für eine Spielhallen-Währung halten.</p>
+        </article>
+        <article class="tcard">
+          <div class="tcard__icon">🏔️</div>
+          <h3>Danke fürs Dabeisein</h3>
+          <p>In Klinik, Hotel und Therme: Du bringst die Zukunft ins Chiemgau. Und die ist gar nicht so weit weg wie die nächste Almhütte.</p>
+        </article>
+        <article class="tcard tcard--final">
+          <div class="tcard__icon">🍻</div>
+          <h3>Und jetzt?</h3>
+          <p>Jetzt kommt das, worauf du dein ganzes Arbeitsleben hingearbeitet hast.</p>
+        </article>
+      </div>
+    </div>
+    <div class="mood">
+      <span>Gute-Laune-Pegel</span>
+      <div class="mood__bar"><div class="mood__fill" id="moodFill"></div></div>
+      <span id="moodNum">0 %</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SZENE 7: FINALE – BIER ============ -->
+<section class="scene scene--beer" id="beer">
+  <div class="beer__wrap">
+    <h2 class="scene__title reveal">Zum Wohl, <span class="accent">Ralph!</span></h2>
+    <p class="beer__sub reveal" id="beerSub">Bewege die Maus (oder den Finger) und führe das Bier zu dir. Je näher am Mund, desto durstiger.</p>
+
+    <div class="stage" id="stage">
+      <svg class="ralph" id="ralphSvg" viewBox="0 0 400 520" aria-label="Ralph Hohenwarter als Cartoon">
+        <!-- Körper / Shirt -->
+        <path d="M60,520 C60,420 120,380 200,380 C280,380 340,420 340,520 Z" fill="#009584"/>
+        <path d="M165,380 L200,430 L235,380 Z" fill="#fff"/>
+        <text x="200" y="490" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Arial, sans-serif">KI Manager</text>
+        <!-- Hals -->
+        <rect x="170" y="330" width="60" height="60" rx="20" fill="#f1c9a5"/>
+        <!-- Kopf -->
+        <ellipse cx="200" cy="230" rx="105" ry="120" fill="#f6d3b3"/>
+        <!-- Haare -->
+        <path d="M95,215 C90,110 150,85 205,88 C265,85 315,115 305,215 C290,160 260,140 200,140 C140,140 110,160 95,215 Z" fill="#4a3426"/>
+        <!-- Ohren -->
+        <ellipse cx="95" cy="235" rx="14" ry="26" fill="#f1c9a5"/>
+        <ellipse cx="305" cy="235" rx="14" ry="26" fill="#f1c9a5"/>
+        <!-- Augenbrauen -->
+        <path class="brow" id="browL" d="M130,190 Q155,175 180,190" stroke="#4a3426" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path class="brow" id="browR" d="M220,190 Q245,175 270,190" stroke="#4a3426" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <!-- Brille -->
+        <g stroke="#222" stroke-width="6" fill="#ffffffaa">
+          <circle cx="155" cy="225" r="32"/>
+          <circle cx="245" cy="225" r="32"/>
+          <path d="M187,222 Q200,212 213,222" fill="none"/>
+        </g>
+        <!-- Augen (folgen Maus) -->
+        <g id="eyes">
+          <circle cx="155" cy="225" r="11" fill="#fff"/>
+          <circle cx="245" cy="225" r="11" fill="#fff"/>
+          <circle id="pupL" cx="155" cy="225" r="6" fill="#222"/>
+          <circle id="pupR" cx="245" cy="225" r="6" fill="#222"/>
+        </g>
+        <!-- Nase -->
+        <path d="M200,235 Q188,270 205,274" stroke="#d9a98a" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- Bart-Schatten -->
+        <path d="M110,285 C130,360 270,360 290,285 C270,320 130,320 110,285 Z" fill="#6a4c3a" opacity=".35"/>
+        <!-- Mund -->
+        <g id="mouth">
+          <path id="mouthPath" d="M165,305 Q200,330 235,305" stroke="#7a2e2e" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <ellipse id="mouthOpen" cx="200" cy="312" rx="28" ry="0" fill="#5a1d1d"/>
+        </g>
+        <!-- Wangenrot -->
+        <circle id="cheekL" cx="130" cy="285" r="16" fill="#ff8a80" opacity="0"/>
+        <circle id="cheekR" cx="270" cy="285" r="16" fill="#ff8a80" opacity="0"/>
+        <!-- Schaumbart -->
+        <g id="foam" opacity="0">
+          <circle cx="170" cy="330" r="12" fill="#fff"/><circle cx="190" cy="338" r="14" fill="#fff"/>
+          <circle cx="212" cy="338" r="14" fill="#fff"/><circle cx="232" cy="330" r="12" fill="#fff"/>
+          <circle cx="200" cy="330" r="12" fill="#fff"/>
+        </g>
+      </svg>
+
+      <!-- Maßkrug folgt dem Mauszeiger -->
+      <div class="mass" id="mass" aria-hidden="true">
+        <svg viewBox="0 0 200 250" width="200" height="250">
+          <defs>
+            <clipPath id="glassClip"><path d="M35,50 L35,215 Q35,232 52,232 L128,232 Q145,232 145,215 L145,50 Z"/></clipPath>
+            <linearGradient id="beerG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffc83d"/><stop offset="1" stop-color="#e08a00"/>
+            </linearGradient>
+          </defs>
+          <!-- Henkel -->
+          <path d="M145,80 C195,80 195,190 145,190" fill="none" stroke="#cfe8e5" stroke-width="16" stroke-linecap="round"/>
+          <path d="M145,80 C195,80 195,190 145,190" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
+          <!-- Glas -->
+          <path d="M35,50 L35,215 Q35,232 52,232 L128,232 Q145,232 145,215 L145,50 Z" fill="#e9f7f5" fill-opacity=".55" stroke="#9fd3cd" stroke-width="5"/>
+          <g clip-path="url(#glassClip)">
+            <rect id="beerLevel" x="30" y="70" width="120" height="170" fill="url(#beerG)"/>
+            <g id="bubbles" fill="#fff" fill-opacity=".7">
+              <circle cx="60" cy="210" r="3"><animate attributeName="cy" values="220;80" dur="2.4s" repeatCount="indefinite"/></circle>
+              <circle cx="90" cy="220" r="2.5"><animate attributeName="cy" values="225;80" dur="3.1s" repeatCount="indefinite"/></circle>
+              <circle cx="115" cy="215" r="3.5"><animate attributeName="cy" values="225;80" dur="2.7s" repeatCount="indefinite"/></circle>
+              <circle cx="75" cy="225" r="2"><animate attributeName="cy" values="230;80" dur="3.6s" repeatCount="indefinite"/></circle>
+            </g>
+          </g>
+          <!-- Schaumkrone -->
+          <g id="foamTop">
+            <circle cx="50" cy="52" r="20" fill="#fff"/><circle cx="76" cy="42" r="23" fill="#fff"/>
+            <circle cx="104" cy="42" r="23" fill="#fff"/><circle cx="128" cy="52" r="20" fill="#fff"/>
+            <rect x="35" y="50" width="110" height="26" fill="#fff"/>
+          </g>
+          <!-- Etikett -->
+          <rect x="52" y="125" width="76" height="46" rx="6" fill="#009584"/>
+          <text x="90" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Arial, sans-serif">GWC</text>
+          <text x="90" y="162" text-anchor="middle" font-size="10" fill="#fff" font-family="Arial, sans-serif">Chiemgau Hell</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="beer__stats">
+      <div><b id="sipCount">0</b><small>Schlucke</small></div>
+      <div><b id="fillPct">100</b><small>% Füllstand</small></div>
+      <div><b id="happy">0</b><small>Zufriedenheit</small></div>
+    </div>
+    <p class="beer__msg" id="beerMsg">Noch kein Schluck. Das Bier wartet.</p>
+    <button class="btn btn--ghost" id="refill" type="button" hidden>Nachschenken 🍺</button>
+  </div>
+</section>
+
+<!-- ============ ABSPANN ============ -->
+<section class="scene scene--credits" id="credits">
+  <div class="credits__inner">
+    <h2 class="reveal">Nochmal ganz im Ernst: Danke, Ralph.</h2>
+    <p class="reveal">Für die Innovation, die gute Laune und dafür, dass du in der Probezeit weder die Cloud noch den Kaffeeautomaten gesprengt hast.</p>
+    <p class="reveal credits__sign">Dein Team der Gesundheitswelt Chiemgau AG<br><small>Simssee Klinik Bad Endorf · Klinik ChiemseeWinkel · Klinik St. Irmingard · Hotel Ströbinger Hof · Chiemgau Thermen</small></p>
+    <button class="btn btn--primary reveal" id="againBtn" type="button">Nochmal von vorn ↺</button>
+    <p class="tiny reveal">Kein Ralph wurde bei der Erstellung dieser Seite verletzt. Ein Bier schon.</p>
+  </div>
+</section>
+
+<script src="js/main.js"></script>
+</body>
+</html>
